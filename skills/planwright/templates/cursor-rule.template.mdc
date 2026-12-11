@@ -1,0 +1,8 @@
+---
+description: Project rules pointer. Follow AGENTS.md and the active PLAN.md.
+alwaysApply: true
+---
+
+Follow `AGENTS.md` in the repo root for language rules, commands, testing rules and the do-not list, and `PLAN.md` for the active plan.
+
+Cursor reads `AGENTS.md` natively, so only keep this rule if you want an always-on pointer or scoped rules. Add scoped rules as separate `.mdc` files with a `globs` field, for example test files. Verify the current frontmatter fields in Cursor's docs.

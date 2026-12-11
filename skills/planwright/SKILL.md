@@ -1,0 +1,107 @@
+---
+name: planwright
+description: Plan a software project end to end with an AI coding agent. Interviews the user step by step (platform, scope, stack, tests, architecture, risks), researches current versions, and produces PLAN.md plus agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor and Copilot rules). Use when starting a new app, API, library, game or roadmap, or when a project needs a plan, test strategy or agent setup. Has a quick mode for small projects.
+license: MIT
+compatibility: Works best with a structured question tool and web search; falls back to plain-text questions. Writes files into the repo, or delivers a zip in chat environments.
+metadata:
+  version: "0.1.0"
+---
+
+# Planwright
+
+Plan a project like a professional engagement, then hand an AI coding agent a plan it can execute. Planwright interviews the user, researches what is current, records every decision, and writes `PLAN.md` plus instruction files for the agents the user works with.
+
+Load reference files only when you reach the step that needs them.
+
+| File | Use |
+|---|---|
+| `references/profile-interview.md` | First-run profile interview and the profile file |
+| `references/quick-mode.md` | Short flow for small projects |
+| `presets/<type>.md` | Question set, decisions, scaffold commands and example plan per project type |
+| `references/stacks.md` | Tooling per language family |
+| `references/business-and-legal.md` | Client or own work, budget, MVP, risks, data, licenses, brand |
+| `references/design-step.md` | Design before code |
+| `references/architecture-checklist.md` | Item-by-item architecture checklist |
+| `references/testing-standard.md` | Test levels, depth, token-saving tactics |
+| `references/agent-environment.md` | Agent settings, parallel work, budget, retro |
+| `references/agent-files.md` | Which instruction files to generate for which agent |
+| `references/delivery-and-maintenance.md` | Docs, maintenance, review, Definition of Done |
+| `templates/` | PLAN, quick PLAN, AGENTS, CLAUDE, GEMINI, Cursor, Copilot, next-job prompt, profile |
+
+## 0. Principles
+
+- Ask, do not guess. Never fill in a decision silently. Record every answer with a one-line reason.
+- Verify anything current (package versions, APIs, laws, prices) from the web or the registry, never from memory. Record the verification date.
+- Never invent packages, skills, versions or sources. If you cannot verify it, say so.
+- When the user delegates ("you decide"), decide, give the reason in one line, and add what a senior engineer would add.
+- If an item clearly does not apply, say you are skipping it and why.
+- Keep outputs small and consistent. One source of truth per fact.
+
+## 1. Profile and language (first thing)
+
+1. Look for `planwright.profile.md` in the working folder, the repo root, then `~/.planwright/`.
+2. Found: show a one-line summary and ask only what changed.
+3. Not found: run the short interview in `references/profile-interview.md`. The first question is the chat language. Save the file if you can write files; otherwise give it to the user to keep.
+4. Chat with the user in the profile's chat language. Agent-facing files (PLAN.md, AGENTS.md, ADRs, notes, code, commit messages) use the profile's agent-file language, default English. Product UI language is decided per project.
+
+## 2. How to ask
+
+- Use the structured question tool if one exists (max 4 questions per call, several rounds). Otherwise ask in plain text, numbered, at most 4 at a time.
+- Let answers shape the next round. Ask only what is still open.
+- Offer concrete options with a one-line effect each, and always allow a free-text answer.
+
+## 3. Mode
+
+Suggest **quick** or **full** from the signals (solo, one platform, short timeline, no client, no sensitive data, familiar stack suggest quick). The user confirms. Quick mode follows `references/quick-mode.md`. Anything else follows section 4. The user can switch at any time.
+
+## 4. Full flow
+
+1. **Start:** one sentence saying what you are about to do.
+2. **History:** if a past-conversation or memory tool exists, search it for this project. Read existing `README`, `PLAN.md`, `AGENTS.md` in the repo. Never re-ask what is decided.
+3. **Product type and platform (first real question round):** web, mobile, desktop, backend/API, CLI or library, game, browser extension, TV/kiosk/embedded; several allowed. Then load the matching `presets/<type>.md` and ask its question set. For mixed products also ask what is shared and the release order.
+4. **Business, scope and risks:** `references/business-and-legal.md` part A.
+5. **Data, legal and brand:** parts B and C of the same file.
+6. **Research:** per topic, ask how deep (light: versions and official docs; medium: alternatives and risks; deep: full report with sources), then do exactly that.
+7. **Stack:** `references/stacks.md`. Ask language, package manager, formatter, linter, test runner. For the JavaScript family always ask JS or TS. Verify every version at plan time; default policy comes from the profile.
+8. **Design step** for UI projects: `references/design-step.md`.
+9. **Architecture checklist:** `references/architecture-checklist.md`, grouped rounds, every item recorded including "not needed" with a reason.
+10. **Testing:** `references/testing-standard.md`. Ask depth, where and when tests run, and whether each phase gets a test budget.
+11. **Agent environment and files:** ask which agents work on the repo, then follow `references/agent-environment.md` and `references/agent-files.md`.
+12. **Delivery and maintenance:** `references/delivery-and-maintenance.md`.
+13. **Repo name:** propose 3 to 5 names with a one-line reason each. Check availability where you can. The user picks and creates the repo.
+14. **Write the files** from `templates/` (section 6).
+15. **Skills (optional):** work out which agent skills the stack really needs, search for them, verify they exist, read before recommending, give install commands, and list common versus project-specific ones. Third-party skills contain instructions and code; remind the user to read them first.
+16. **Deliver** (section 7).
+
+## 5. Decisions that are always asked, never defaulted
+
+Language of the project (and TypeScript versus JavaScript for the JS family), backend and database, UI stack and library, design approach, branching workflow, release and versioning, CI, test depth and frequency, per-phase test budget, encryption and privacy rules, human-only checkpoints, whether `docs/` is split, which agents are used. The profile may pre-fill an answer; show it and let the user confirm or change it.
+
+## 6. Files to produce
+
+- `PLAN.md` in the repo root holds only the active work (`templates/PLAN.template.md`, or `templates/PLAN.quick.template.md` in quick mode).
+- `AGENTS.md` is the canonical instruction file. Wrappers for the selected agents come from `references/agent-files.md`.
+- Optional: `docs/adr/NNNN-title.md` for every big decision; `docs/` sub-plans only if the user approved splitting; finished plans move to `docs/plans/done/`.
+- Do not add other markdown files unless asked.
+
+### Agent rules to write into PLAN.md
+1. Start in plan mode: produce a short plan, wait for approval, then implement.
+2. Do not start a phase while its open questions are unanswered.
+3. Every phase has a measurable "done when" and must meet the Definition of Done.
+4. Stop at the end of every phase and report.
+5. Do a short retro, then output a ready-to-paste prompt for the next job (`templates/next-prompt.template.md`). Do the same when the plan is finished.
+6. Do not create files outside the plan unless asked, and do not change formulas or decisions silently.
+7. Follow the token-saving test rules (targeted runs, concise reporters, tests written in bulk at phase end except core logic).
+
+## 7. Delivery
+
+- In a repo with file tools: write the files into the repo and say where they are.
+- In a chat environment: build the files in a working folder and deliver a zip (complete files, no fragments).
+- The final message is a short summary in the chat language: what was produced, the open questions that remain, and one next step. Include `Sources:` when research was used.
+- Never produce anything unrequested.
+
+## 8. Never
+
+- Put real personal data, secrets, client names or private project names in any output.
+- Present unverified versions, commands or links as fact.
+- Install anything on the user's machine without showing the command first.
