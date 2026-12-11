@@ -1,0 +1,65 @@
+# AGENTS.md: <project name>
+
+Read this first, then `PLAN.md` (the active plan). This file is the shared source of truth for every coding agent in this repo.
+
+## Language
+- Code, identifiers, DB schema, comments, commit messages, branch names, docs, ADRs and notes: <agent-file language, default English>.
+- User-facing UI strings: <UI language>.
+- Talk to the user in <chat language>.
+
+## Do not
+- <project do-not list from PLAN.md>
+- Do not create markdown files that are not in the plan (ADRs in `docs/adr/` are allowed).
+- Do not change formulas or decisions silently.
+- Do not start a phase with unanswered open questions.
+- Do not commit secrets, real personal data or client names.
+
+## Stack
+<language and runtime, package manager, framework, database, UI, test runners; versions are verified in PLAN.md>
+
+## Commands
+```
+<install>
+<dev>
+<build>
+<test: full suite (phase end and CI)>
+<test: affected tests while iterating>
+<lint>
+<format check>
+```
+
+## Testing rules
+- While iterating, run only affected tests with a concise reporter and fail fast. Run the full suite at phase end and in CI.
+- Write tests in bulk at the end of a phase. Test-first only for core calculations.
+- Use shared fixtures, data-driven tables and real in-memory dependencies over mocks. No large snapshots.
+
+## Design
+<design source of truth: link, file name, or "UI spec in PLAN.md section 9">
+
+## Agent environment
+- Settings and permissions: <summary; secrets never committed>
+- Tool servers: <list or none>
+- Parallel work: <worktree and ownership rules or "none">
+- Model, effort and usage budget per phase: <summary>
+- Data rules: synthetic test data only; no real personal data or client names in the repo.
+
+## Folder map
+<short tree>
+
+## Plans and docs
+- `PLAN.md` (root): the active plan. Work from this file.
+- `docs/`: sub-plans and reference docs (only if the plan was split).
+- `docs/adr/`: decision records, one file per big decision.
+- `docs/plans/done/`: finished plans. When a plan or phase is finished, move it there and update `PLAN.md`.
+- At the end of every phase and plan: short retro, then output a prompt for the next job.
+
+## Skills
+Common: <list or none>
+Project-specific:
+- <skill>: <when to use>
+
+## Definition of Done
+Lint, format and build pass; required tests pass; docs and changelog updated; ADR for big decisions; review done; PLAN.md updated; retro done; next-job prompt output. Full list: PLAN.md.
+
+## Rules learned (from phase retros)
+- <one-line rules added after repeated mistakes; keep this short>
