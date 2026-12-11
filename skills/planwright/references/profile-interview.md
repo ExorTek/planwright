@@ -1,6 +1,6 @@
 # Profile interview
 
-Run once, on first use, when no `planwright.profile.md` exists. Keep it short: 8 to 10 questions in 2 or 3 rounds. The profile stores defaults only; every project decision is still confirmed in the project interview.
+Run once, on first use, when no `planwright.profile.md` exists. Keep it short: about 12 questions in 3 rounds; optional ones can be skipped. The profile stores defaults only; every project decision is still confirmed in the project interview.
 
 ## Questions
 Round 1
@@ -13,12 +13,15 @@ Round 2
 5. **Dependency policy:** latest with caret ranges / exact pins / ask each time.
 6. **Quality tooling preferences:** formatter, linter, hooks, commit conventions (or "propose per stack").
 7. **Test preferences:** levels you want by default, test runners you like, token-saving tactics to keep (see `testing-standard.md`).
-8. **Workflow defaults:** branching (PR discipline or direct to main), CI provider, release approach (or "ask each time").
+8. **Workflow defaults:** default branch name (main or master), branching (pull requests, feature branches, direct), CI provider, release approach (or "ask each time").
+9. **Git identity:** name and email agents commit with (suggest the GitHub noreply form `ID+username@users.noreply.github.com` so commits link to the profile), and whether agent attribution and co-author trailers are allowed.
 
 Round 3
-9. **Design default:** ask each time / a design tool you use / none.
-10. **Privacy defaults:** keep sensitive data local, telemetry off, names of clients or private projects kept out of docs (each yes/no/ask).
-11. **Quick mode:** offer it when the project looks small / always ask / never offer.
+10. **Known stack and own packages (optional):** technologies you want proposed first, and packages you publish that fit common needs.
+11. **Regional rules (optional):** jurisdictions you usually build for (GDPR, KVKK, CCPA, e-invoicing).
+12. **Design default:** ask each time / a design tool you use / none.
+13. **Privacy defaults:** keep sensitive data local, telemetry off, names of clients or private projects kept out of docs (each yes/no/ask).
+14. **Quick mode:** offer it when the project looks small / always ask / never offer.
 
 ## File: `planwright.profile.md`
 Plain Markdown. No secrets, no client names, no personal data beyond preferences. Template: `templates/profile.template.md`.

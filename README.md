@@ -7,20 +7,21 @@ It asks instead of assuming: platform, scope, risks, stack, tests, design, archi
 ## Install
 
 ```
-npx skills add <owner>/planwright --skill planwright
+npx skills add ExorTek/planwright --skill planwright
 ```
 
-Add `-g` for a user-level install, or omit it to install into the current project. Replace `<owner>` with the GitHub account hosting this repo. You can also copy `skills/planwright/` into your agent's skills folder by hand.
+Add `-g` for a user-level install, or omit it to install into the current project. You can also copy `skills/planwright/` into your agent's skills folder by hand.
 
 ## Use
 
 Tell your agent something like: "plan a new project with planwright". It will:
 
 1. Look for `planwright.profile.md` (your saved defaults). On first use it runs a short profile interview and saves the file.
-2. Propose **quick mode** for small projects or **full mode** for larger ones; you decide.
-3. Ask step by step, with a preset for your project type (web, mobile, desktop, backend API, CLI or library, game, browser extension, TV or kiosk).
-4. Research current versions and options at plan time.
-5. Write the files into your repo, or hand them over as a zip when it has no file access.
+2. If the repo already has code, offer to **audit it into a plan** or **update a running plan** instead.
+3. Otherwise propose **quick mode** for small projects or **full mode** for larger ones; you decide.
+4. Ask step by step, with a preset for your project type (web, mobile, desktop, backend API, CLI or library, game, browser extension, TV or kiosk).
+5. Research current versions and options at plan time.
+6. Write the files into your repo, or hand them over as a zip when it has no file access.
 
 ## Outputs
 
@@ -40,6 +41,13 @@ Only the files for the agents you choose are written.
 
 - **Full**: about sixteen steps covering platform, business, data and legal, research, design, architecture checklist, testing, agent environment, delivery and maintenance.
 - **Quick**: about ten questions and a three-phase plan, for small projects.
+
+## Also covered
+
+- Architecture styles (monolith, modular monolith, microservices, event-driven, serverless, local-first) with a framework-free domain core.
+- Regional compliance and locale checks (data-protection laws, e-invoicing, tax, locale pitfalls), asked per project.
+- Git identity and agent attribution rules written into every plan.
+- A short threat model for client and sensitive projects, and a client handover phase.
 
 ## Stacks and presets
 

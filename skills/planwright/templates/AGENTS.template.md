@@ -7,6 +7,12 @@ Read this first, then `PLAN.md` (the active plan). This file is the shared sourc
 - User-facing UI strings: <UI language>.
 - Talk to the user in <chat language>.
 
+## Git
+- Commit identity: `<name> <email>` (for GitHub, the account's noreply address `ID+username@users.noreply.github.com` links commits to the profile).
+- Agent attribution and `Co-authored-by` trailers: <off / on>.
+- Default branch: `<main or master>`. Workflow: <direct commits / feature branches / pull requests>.
+- Commit convention: <conventional commits or other>.
+
 ## Do not
 - <project do-not list from PLAN.md>
 - Do not create markdown files that are not in the plan (ADRs in `docs/adr/` are allowed).

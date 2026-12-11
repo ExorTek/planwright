@@ -7,6 +7,12 @@ Read this first, then `PLAN.md` (the active plan). This file is the shared sourc
 - User-facing UI strings: English and Spanish (both maintained).
 - Talk to the user in English.
 
+## Git
+- Commit identity: the maintainer's GitHub noreply address (set in the real repo).
+- Agent attribution and co-author trailers: off.
+- Default branch: `main`. Pull requests to `main` even when solo; CI must pass.
+- Conventional commits.
+
 ## Do not
 - No network calls or telemetry in the app.
 - Never store money as floats; use integer minor units.

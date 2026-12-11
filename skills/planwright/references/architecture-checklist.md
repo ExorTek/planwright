@@ -47,3 +47,4 @@ Start with the simplest thing that works (modular monolith before services). Add
 30. **Open source or private:** license, README, SECURITY.md, contributing, public/private naming rules.
 31. **Maintenance:** owner, runbook, upgrade policy for dependencies, support expectations.
 32. **Cost and effort:** rough cost and phase effort estimate so the user can decide on scope.
+33. **Threat model (client work, money, personal data, or anything exposed to the internet):** a short STRIDE-style table in PLAN.md: asset, threat (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege), entry point, mitigation, test that proves it. Ten rows at most; skip with a reason for local-only tools.

@@ -11,6 +11,7 @@
 5. Do a short phase retro (section 15), then output a ready-to-paste prompt for the next job. Do the same when this plan is finished.
 6. Do not create files outside this plan unless asked (ADRs in `docs/adr/` are allowed). Do not change formulas or decisions silently.
 7. Token rules for tests: run only affected tests while iterating, use concise reporters and fail-fast, write tests in bulk at the end of a phase (TDD only for core calculations), reuse shared fixtures/helpers, no large snapshots.
+8. Commit with the identity in AGENTS.md (Git section). Add no co-author trailers or agent attribution unless AGENTS.md says to.
 
 ## 1. Goal and scope
 
@@ -30,7 +31,7 @@
 ## 3. Schedule and budget
 
 - Target date and weekly hours:
-- Phase estimates (ranges, with buffer):
+- Phase estimates (ranges, with buffer), in calendar time and in agent effort (sessions per phase, rough token or usage budget, model per phase):
 - Running costs (hosting, domains, APIs, store fees, certificates):
 
 ## 4. Risks, spikes and external dependencies

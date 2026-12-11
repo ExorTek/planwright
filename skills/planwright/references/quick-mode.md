@@ -17,7 +17,7 @@ Suggest quick mode when most of these hold: solo work, one platform, familiar st
 9. Anything that must never be automated (signatures, payments, approvals)?
 10. TypeScript or JavaScript (if the JS family).
 
-Still ask: design approach if there is a UI; any hard deadline.
+Still ask: design approach if there is a UI; any hard deadline; git identity, attribution, default branch name and workflow (from the profile if present; show it).
 
 ## Research
 Verify versions of the chosen stack from the registry (light depth). Skip deeper research unless the user asks.

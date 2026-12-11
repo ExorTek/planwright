@@ -9,7 +9,13 @@ Defaults for planwright. These are proposals; every project decision is still co
 - dependency_policy:          # latest-with-ranges | exact-pins | ask
 - quality_tooling:            # formatter, linter, hooks, commit convention, or "propose per stack"
 - test_preferences:           # levels, runners, token-saving tactics to keep
-- branching:                  # pull-requests | direct-to-main | ask
+- branching:                  # pull-requests | feature-branches | direct | ask
+- default_branch:             # main | master | ask
+- commit_identity:            # name and email for agent commits (GitHub noreply recommended)
+- agent_attribution:          # off | on | ask
+- known_stack: []             # technologies you use and want proposed first
+- own_packages: []            # your published packages to propose when they fit
+- regional_checks: []         # e.g. gdpr, kvkk, ccpa, e-invoicing; asked per project
 - ci:                         # provider or ask
 - release:                    # approach or ask
 - design_default:             # ask | <tool> | none

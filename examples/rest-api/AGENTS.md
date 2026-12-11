@@ -6,6 +6,12 @@ Read this first, then `PLAN.md` (the active plan). This file is the shared sourc
 - Code, identifiers, DB schema, comments, commit messages, branch names, docs, ADRs and notes: English.
 - Talk to the user in English.
 
+## Git
+- Commit identity: the maintainer's GitHub noreply address (set in the real repo).
+- Agent attribution and co-author trailers: off.
+- Default branch: `main`. Pull requests to `main`, required CI checks.
+- Conventional commits.
+
 ## Do not
 - No raw SQL string building; parameterized queries only.
 - Every query touching tenant data goes through the tenant-scoped repository.

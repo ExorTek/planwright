@@ -16,6 +16,7 @@ Ask the user to confirm or adjust each item, then write the result into PLAN.md.
 - Runbook: start/stop, where logs are, backup and restore steps, common failures and fixes.
 - Monitoring and alerting if there is a server; crash/log collection that contains no personal data.
 - End-of-life and handover: what happens if the maintainer is unavailable.
+- **Client handover (client work only), as the last phase:** repo transferred or access granted to the client's account; hosting, domains, store and third-party accounts created under or moved to the client; credentials sent through a secure channel and rotated after handover; runbook, deploy and restore guide, admin guide; final acceptance against the per-phase criteria; warranty start date and what it covers (bugs, not new features); support channel and response time after warranty.
 
 ## 3. Review step
 - At the end of every phase and before merging to main: AI code review (correctness, error handling, performance) and a security review (input validation, auth paths, secrets, dependency audit, OWASP items relevant to the project). Use a code-review skill if installed.

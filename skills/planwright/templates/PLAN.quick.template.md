@@ -9,6 +9,7 @@
 4. Stop at the end of every phase and report. Do a short retro, then output a ready-to-paste prompt for the next job.
 5. Do not create files outside this plan unless asked. Do not change decisions silently.
 6. Tests: run only affected tests while iterating, concise reporters, fail fast, write tests in bulk at phase end (test-first only for core calculations), shared fixtures, no large snapshots.
+7. Commit with the identity in AGENTS.md (Git section). Add no co-author trailers or agent attribution unless AGENTS.md says to.
 
 ## 1. Goal and scope
 - What and for whom:

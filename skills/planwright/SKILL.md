@@ -1,10 +1,10 @@
 ---
 name: planwright
-description: Plan a software project end to end with an AI coding agent. Interviews the user step by step (platform, scope, stack, tests, architecture, risks), researches current versions, and produces PLAN.md plus agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor and Copilot rules). Use when starting a new app, API, library, game or roadmap, or when a project needs a plan, test strategy or agent setup. Has a quick mode for small projects.
+description: Plan a software project end to end with an AI coding agent. Interviews the user step by step (platform, scope, stack, tests, architecture, risks), researches current versions, and produces PLAN.md plus agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor and Copilot rules). Use when starting a new app, API, library, game or roadmap, auditing an existing repo into a plan, or updating a running plan. Has a quick mode for small projects.
 license: MIT
 compatibility: Works best with a structured question tool and web search; falls back to plain-text questions. Writes files into the repo, or delivers a zip in chat environments.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Planwright
@@ -17,9 +17,12 @@ Load reference files only when you reach the step that needs them.
 |---|---|
 | `references/profile-interview.md` | First-run profile interview and the profile file |
 | `references/quick-mode.md` | Short flow for small projects |
+| `references/existing-project.md` | Audit an existing repo into a plan, or update a running plan |
 | `presets/<type>.md` | Question set, decisions, scaffold commands and example plan per project type |
 | `references/stacks.md` | Tooling per language family |
+| `references/architectures.md` | System styles, code patterns, example skeleton |
 | `references/business-and-legal.md` | Client or own work, budget, MVP, risks, data, licenses, brand |
+| `references/regional-compliance.md` | Data-protection laws, invoicing, tax, locale pitfalls (asked per project) |
 | `references/design-step.md` | Design before code |
 | `references/architecture-checklist.md` | Item-by-item architecture checklist |
 | `references/testing-standard.md` | Test levels, depth, token-saving tactics |
@@ -52,7 +55,9 @@ Load reference files only when you reach the step that needs them.
 
 ## 3. Mode
 
-Suggest **quick** or **full** from the signals (solo, one platform, short timeline, no client, no sensitive data, familiar stack suggest quick). The user confirms. Quick mode follows `references/quick-mode.md`. Anything else follows section 4. The user can switch at any time.
+If the repo already has code, use `references/existing-project.md` (audit and plan, or update a running plan) instead of the new-project flow.
+
+For a new project, suggest **quick** or **full** from the signals (solo, one platform, short timeline, no client, no sensitive data, familiar stack suggest quick). The user confirms. Quick mode follows `references/quick-mode.md`. Anything else follows section 4. The user can switch at any time.
 
 ## 4. Full flow
 
@@ -60,22 +65,28 @@ Suggest **quick** or **full** from the signals (solo, one platform, short timeli
 2. **History:** if a past-conversation or memory tool exists, search it for this project. Read existing `README`, `PLAN.md`, `AGENTS.md` in the repo. Never re-ask what is decided.
 3. **Product type and platform (first real question round):** web, mobile, desktop, backend/API, CLI or library, game, browser extension, TV/kiosk/embedded; several allowed. Then load the matching `presets/<type>.md` and ask its question set. For mixed products also ask what is shared and the release order.
 4. **Business, scope and risks:** `references/business-and-legal.md` part A.
-5. **Data, legal and brand:** parts B and C of the same file.
+5. **Data, legal and brand:** parts B and C of the same file. Then ask which jurisdictions and markets apply and walk `references/regional-compliance.md` for the relevant items.
 6. **Research:** per topic, ask how deep (light: versions and official docs; medium: alternatives and risks; deep: full report with sources), then do exactly that.
-7. **Stack:** `references/stacks.md`. Ask language, package manager, formatter, linter, test runner. For the JavaScript family always ask JS or TS. Verify every version at plan time; default policy comes from the profile.
-8. **Design step** for UI projects: `references/design-step.md`.
-9. **Architecture checklist:** `references/architecture-checklist.md`, grouped rounds, every item recorded including "not needed" with a reason.
-10. **Testing:** `references/testing-standard.md`. Ask depth, where and when tests run, and whether each phase gets a test budget.
-11. **Agent environment and files:** ask which agents work on the repo, then follow `references/agent-environment.md` and `references/agent-files.md`.
-12. **Delivery and maintenance:** `references/delivery-and-maintenance.md`.
-13. **Repo name:** propose 3 to 5 names with a one-line reason each. Check availability where you can. The user picks and creates the repo.
-14. **Write the files** from `templates/` (section 6).
-15. **Skills (optional):** work out which agent skills the stack really needs, search for them, verify they exist, read before recommending, give install commands, and list common versus project-specific ones. Third-party skills contain instructions and code; remind the user to read them first.
-16. **Deliver** (section 7).
+7. **Stack:** `references/stacks.md`. Propose from the profile's `known_stack` first and its `own_packages` where they fit; flag anything else as new territory. Ask language, package manager, formatter, linter, test runner. For the JavaScript family always ask JS or TS. Verify every version at plan time; default policy comes from the profile.
+8. **Architecture style:** `references/architectures.md` (style, module boundaries, sync or async, patterns beyond the default).
+9. **Design step** for UI projects: `references/design-step.md`.
+10. **Architecture checklist:** `references/architecture-checklist.md`, grouped rounds, every item recorded including "not needed" with a reason.
+11. **Testing:** `references/testing-standard.md`. Ask depth, where and when tests run, and whether each phase gets a test budget.
+12. **Agent environment and files:** ask which agents work on the repo, then follow `references/agent-environment.md` and `references/agent-files.md`.
+13. **Delivery and maintenance:** `references/delivery-and-maintenance.md`.
+14. **Git and repo:** confirm commit identity, agent attribution, default branch name (never assume `main`) and workflow (section 5a). Propose 3 to 5 repo names with a one-line reason each. Check availability where you can. The user picks and creates the repo.
+15. **Write the files** from `templates/` (section 6).
+16. **Skills (optional):** work out which agent skills the stack really needs, search for them, verify they exist, read before recommending, give install commands, and list common versus project-specific ones. Third-party skills contain instructions and code; remind the user to read them first.
+17. **Deliver** (section 7).
 
 ## 5. Decisions that are always asked, never defaulted
 
-Language of the project (and TypeScript versus JavaScript for the JS family), backend and database, UI stack and library, design approach, branching workflow, release and versioning, CI, test depth and frequency, per-phase test budget, encryption and privacy rules, human-only checkpoints, whether `docs/` is split, which agents are used. The profile may pre-fill an answer; show it and let the user confirm or change it.
+Language of the project (and TypeScript versus JavaScript for the JS family), backend and database, UI stack and library, architecture style, design approach, default branch name and branching workflow, commit identity and agent attribution, regional rules, release and versioning, CI, test depth and frequency, per-phase test budget, encryption and privacy rules, human-only checkpoints, whether `docs/` is split, which agents are used. The profile may pre-fill an answer; show it and let the user confirm or change it.
+
+### 5a. Git identity
+- Agents commit with the identity recorded in AGENTS.md (Git section), from the profile or asked. For GitHub, recommend the account's noreply address in the `ID+username@users.noreply.github.com` form so commits link to the profile.
+- If the user turns agent attribution off, write it into AGENTS.md and PLAN.md, and configure each agent's attribution setting where one exists (see `references/agent-files.md`), with a `commit-msg` hook as a safety net.
+- Phase estimates include agent effort (sessions, rough usage budget, model per phase) next to calendar time.
 
 ## 6. Files to produce
 
@@ -92,10 +103,11 @@ Language of the project (and TypeScript versus JavaScript for the JS family), ba
 5. Do a short retro, then output a ready-to-paste prompt for the next job (`templates/next-prompt.template.md`). Do the same when the plan is finished.
 6. Do not create files outside the plan unless asked, and do not change formulas or decisions silently.
 7. Follow the token-saving test rules (targeted runs, concise reporters, tests written in bulk at phase end except core logic).
+8. Commit with the identity in AGENTS.md; add no attribution if it is off.
 
 ## 7. Delivery
 
-- In a repo with file tools: write the files into the repo and say where they are.
+- In a repo with file tools: write the files into the repo; commit and push only if the user asks, with the recorded identity, to the branch and workflow they chose.
 - In a chat environment: build the files in a working folder and deliver a zip (complete files, no fragments).
 - The final message is a short summary in the chat language: what was produced, the open questions that remain, and one next step. Include `Sources:` when research was used.
 - Never produce anything unrequested.

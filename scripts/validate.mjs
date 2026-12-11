@@ -65,7 +65,7 @@ if (existsSync(presetDir)) {
 // leak checks
 const textExt = /\.(md|mdc|mjs|yml|yaml|json|txt)$/;
 const checks = [
-  [/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/, 'email address'],
+  [/[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9-]+\.[A-Za-z]{2,}/, 'email address'],
   [/\b(ghp_|gho_|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-)/, 'token-like string'],
   [/\/home\/[a-z]+\//, 'absolute home path'],
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'private key'],

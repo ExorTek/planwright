@@ -30,3 +30,9 @@ Language rules, do-not list, stack, commands, testing rules, folder map, where P
 3. Wrappers written from `templates/` for the selected agents.
 4. Each wrapper checked: points at `AGENTS.md`, no duplicated blocks, under its size limit.
 5. Verification note for the user: how to confirm each agent loaded the file (for example `/memory` in Claude Code or the footer context-file count in Gemini CLI).
+
+## Commit attribution
+When the user turns agent attribution off:
+- Claude Code: `"attribution": { "commit": "", "pr": "" }` in `.claude/settings.json` (the older `includeCoAuthoredBy` key is deprecated).
+- Other agents: check each agent's current docs for an attribution or co-author setting at plan time; do not guess key names.
+- In every case add a `commit-msg` hook that removes `Co-authored-by` lines from agents as a safety net, and state the rule in the AGENTS.md Git section.
