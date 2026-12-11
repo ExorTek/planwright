@@ -48,7 +48,10 @@
 | Database | | | |
 | UI stack / library | | | |
 | Design approach | | | |
-| Branching workflow | | | |
+| Architecture style | | | |
+| Default branch and branching workflow | | | |
+| Commit identity and agent attribution |  | | |
+| Regional rules / jurisdictions | | | |
 | Release / versioning | | | |
 | CI | | | |
 | Privacy / encryption | | | |
@@ -87,6 +90,11 @@ Folder structure (full tree) and dependency direction.
 | Open source / maintenance / cost | | | |
 
 (Record every item, including "not needed" with a reason.)
+
+### Threat model (client work, money, personal data or internet-facing; otherwise "skipped: <reason>")
+
+| Asset | Threat (STRIDE) | Entry point | Mitigation | Test that proves it |
+|---|---|---|---|---|
 
 ## 8. Stack and versions
 
